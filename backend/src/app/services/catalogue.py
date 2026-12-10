@@ -15,9 +15,12 @@ from src.app.services.sql_validator import ALLOWED_TABLES
 VIEWS: dict[str, str] = {
     "v_project": "One row per job. job_number is the key every other view uses for a job.",
     "v_pnl_monthly": "Profit and loss by entity, month and account. amount is positive for revenue AND for costs. "
-                     "account_type is revenue, other_income, cogs or expense. is_intercompany marks charges between group entities.",
+                     "account_type is revenue, other_income, cogs or expense. is_intercompany marks charges between group entities. "
+                     "period is the FIRST day of the month: September 2026 is period = DATE '2026-09-01'.",
     "v_balance_sheet": "Closing balance of every balance sheet account per entity at each month_end, natural sign "
-                       "(assets and liabilities both positive). account_type is asset, liability or equity.",
+                       "(assets and liabilities both positive). account_type is asset, liability or equity. "
+                       "Cash is account_code '1000' (Cash at bank). Filter on account_code, not on the name: "
+                       "'Bank loans' is a liability, not cash.",
     "v_related_party_balance": "What entity_id says it is owed by (receivable) and owes to (payable) counterparty_id at each month_end.",
     "v_gl": "General ledger lines. amount_debit_positive is signed: debits positive, credits negative. Use the P&L and "
             "balance sheet views in preference; use this for detail or a description search.",
@@ -27,8 +30,10 @@ VIEWS: dict[str, str] = {
     "v_bid_cost_line": "Cost lines of each bid revision. grid is direct or indirect.",
     "v_rate_library": "Trade Planner's shared production rates: units_per_worker_hour by trade and task.",
     "v_trade_request": "Trades and labour requests. status is draft, pending, accepted, rejected or tentative. "
-                       "Only accepted requests are approved labour budget.",
-    "v_trade_request_trade": "One row per trade within a request: crew, hours, working days, start and finish.",
+                       "Only accepted requests are approved labour budget. Waiting for a decision means pending or "
+                       "tentative; a draft has not been submitted yet.",
+    "v_trade_request_trade": "One row per trade within a request: crew, hours, working days, start and finish. "
+                             "These are PLANNED hours and dates; there are no timesheets, so hours actually worked are not recorded.",
     "v_msr_budget": "Material Supply Register budget lines. budget_* is the locked baseline; fac_* is forecast at completion; "
                     "delivered_qty is what dockets show so far.",
     "v_msr_delivery": "Pours (concrete) and bar schedules (reo). status is scheduled or delivered.",
@@ -100,9 +105,38 @@ def prompt_block() -> str:
     return "\n".join(parts)
 
 
+_STOP = {"a", "an", "and", "are", "by", "do", "does", "for", "how", "in", "is", "it", "many", "much", "of", "on",
+         "or", "our", "the", "this", "to", "was", "we", "what", "when", "where", "which", "who", "with"}
+
+
+def _words(text: str) -> set[str]:
+    return set("".join(ch.lower() if ch.isalnum() else " " for ch in text).split()) - _STOP
+
+
+def match(question: str) -> tuple[tuple[str, str] | None, str | None]:
+    """Without a model: (the catalogue question to answer, or None; the closest
+    one to offer instead, or None).
+
+    Answer only a clear match - the question as written, or at least three of
+    its distinct words matching that entry's keywords - because an answer to a
+    nearby question looks exactly like an answer to this one. Anything weaker
+    is not answered; the closest entry is offered for the person to choose.
+    """
+    norm = " ".join(sorted(_words(question)))
+    words = _words(question)
+    best = (0, None, None)
+    for q, sql, keys in KNOWN:
+        if norm == " ".join(sorted(_words(q))):
+            return (q, sql), None
+        hits = sum(1 for w in words if any(w.startswith(k) for k in keys))
+        if hits > best[0]:
+            best = (hits, q, sql)
+    hits, q, sql = best
+    if hits >= 3:
+        return (q, sql), None
+    return None, (q if hits >= 1 else None)
+
+
 def best_known(question: str) -> tuple[str, str] | None:
-    """The catalogue question closest to this one, by shared keywords. None if nothing is close."""
-    words = set("".join(ch.lower() if ch.isalnum() else " " for ch in question).split())
-    scored = [(sum(1 for k in keys if any(w.startswith(k) for w in words)), q, sql) for q, sql, keys in KNOWN]
-    score, q, sql = max(scored)
-    return (q, sql) if score >= 2 else None
+    """The catalogue question to answer without a model, if one clearly matches."""
+    return match(question)[0]

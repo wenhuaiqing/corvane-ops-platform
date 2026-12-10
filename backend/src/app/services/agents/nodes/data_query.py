@@ -111,11 +111,13 @@ def answer(question: str, context: str = "") -> DataQueryResult:
             log.warning("data agent model call failed (%s)", type(exc).__name__)
     if draft is None:
         engine = "catalogue"
-        known = catalogue.best_known(question)
+        known, closest = catalogue.match(question)
         if not known:
+            reason = "No model is available right now, so I can only answer the catalogue questions, and this is not one of them."
+            if closest:
+                reason += f" The closest one I can answer is: \"{closest}\""
             return DataQueryResult(question=question, engine="none", answered=False,
-                                   cannot_answer_reason="No model is available, and this is not one of the questions "
-                                                        "I can answer from the catalogue without one.")
+                                   cannot_answer_reason=reason, suggested_question=closest or "")
         draft = _Draft(can_answer=True, sql=known[1], interpretation=f"Answered from the catalogue question: {known[0]}")
     if not draft.can_answer or not draft.sql.strip():
         return DataQueryResult(question=question, engine=engine, answered=False, interpretation=draft.interpretation,

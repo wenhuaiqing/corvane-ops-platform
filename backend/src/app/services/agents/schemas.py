@@ -97,6 +97,9 @@ class DataQueryResult(BaseModel):
     validation_passed: bool = True
     validation_errors: list[str] = Field(default_factory=list)
     repaired: bool = False
+    # Without a model: the catalogue question closest to the one asked, offered
+    # for the person to choose rather than answered in its place.
+    suggested_question: str = ""
 
 
 class GeneralResult(BaseModel):
@@ -121,6 +124,9 @@ class NodeError(BaseModel):
 class FinalMessage(BaseModel):
     message: str
     used_agents: list[AgentName] = Field(default_factory=list)
+    # Questions the panel offers as buttons (a closest catalogue question, or
+    # the catalogue itself when no model is available).
+    suggestions: list[str] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------

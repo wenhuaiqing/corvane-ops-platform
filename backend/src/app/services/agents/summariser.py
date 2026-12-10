@@ -85,7 +85,25 @@ def fallback(state: GraphState) -> str:
     return "\n\n".join(parts) or "I could not answer that. Try asking about bids, labour requests, concrete and reinforcement supply, or the finance reports."
 
 
+def _suggestions(state: GraphState) -> list[str]:
+    """Questions to offer as buttons: the closest catalogue question when one
+    was not answered in place of the question asked, and the general agent's
+    follow-ups (the catalogue itself when no model is available)."""
+    out: list[str] = []
+    if state.data_query_result and state.data_query_result.suggested_question:
+        out.append(state.data_query_result.suggested_question)
+    if state.general_result:
+        out.extend(q for q in state.general_result.suggested_followups if q not in out)
+    return out[:6]
+
+
 async def summarise(state: GraphState) -> FinalMessage:
+    final = await _summarise(state)
+    final.suggestions = _suggestions(state)
+    return final
+
+
+async def _summarise(state: GraphState) -> FinalMessage:
     used = _used(state)
     data = state.data_query_result
     # A general answer is already prose, and a declined query needs no rewriting.

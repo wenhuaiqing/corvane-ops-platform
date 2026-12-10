@@ -374,7 +374,7 @@ export default function UnifiedOrb({ dockedHidden = false } = {}) {
         </div>
       )}
       {messages.map((m, i) => (
-        <MessageRow key={i} message={m} t={t} />
+        <MessageRow key={i} message={m} t={t} onAsk={running ? null : (q) => submit(q)} />
       ))}
       {error && (
         <div style={{
@@ -692,7 +692,7 @@ function MobileBottomSheet({ t, onClose, children }) {
   );
 }
 
-function MessageRow({ message, t }) {
+function MessageRow({ message, t, onAsk }) {
   if (message.role === "user") {
     return (
       <div style={{ alignSelf: "flex-end", maxWidth: "85%", flexShrink: 0 }}>
@@ -714,7 +714,7 @@ function MessageRow({ message, t }) {
   if (message.role === "trace") {
     return <TraceBlock trace={message} t={t} />;
   }
-  return <AnswerCard data={message.data} t={t} />;
+  return <AnswerCard data={message.data} t={t} onAsk={onAsk} />;
 }
 
 function TraceBlock({ trace, t }) {
@@ -806,7 +806,7 @@ function WideTable({ t, node, ...props }) {
   );
 }
 
-function AnswerCard({ data, t }) {
+function AnswerCard({ data, t, onAsk }) {
   return (
     <div data-answer style={{
       background: `linear-gradient(135deg, ${t.accentGlow} 0%, ${t.accent2Glow} 100%)`,
@@ -833,6 +833,22 @@ function AnswerCard({ data, t }) {
               padding: "2px 7px", borderRadius: 4,
               background: t.accent2Glow, color: t.accent2,
             }}>{a}</span>
+          ))}
+        </div>
+      )}
+      {Array.isArray(data.suggestions) && data.suggestions.length > 0 && (
+        // Offered, not answered: the person chooses whether this is what they meant.
+        <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 10 }}>
+          <div style={{ fontSize: 11, color: t.textMuted, fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase" }}>
+            You could ask
+          </div>
+          {data.suggestions.map((q) => (
+            <button key={q} type="button" disabled={!onAsk} onClick={() => onAsk && onAsk(q)} style={{
+              textAlign: "left", padding: "7px 10px", background: t.surface, border: `1px dashed ${t.border}`,
+              borderRadius: 8, color: t.text, fontSize: 12, fontFamily: "inherit", cursor: onAsk ? "pointer" : "default",
+            }}>
+              {q}
+            </button>
           ))}
         </div>
       )}
