@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Corvane Constructions (fictional)">
+  <!-- Corvane Constructions is a fictional company. The mark is a C drawn as a
+       building section: a column, two slabs, and a hi-vis marker at the open end. -->
+  <rect width="48" height="48" rx="10" fill="#16212B"/>
+  <rect x="11" y="10" width="8" height="28" fill="#F4F1EA"/>
+  <rect x="11" y="10" width="26" height="7" fill="#F4F1EA"/>
+  <rect x="11" y="31" width="26" height="7" fill="#F4F1EA"/>
+  <rect x="29" y="20.5" width="8" height="7" fill="#F2711C"/>
+</svg>
