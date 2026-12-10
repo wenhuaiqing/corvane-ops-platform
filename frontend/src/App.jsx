@@ -4,6 +4,7 @@ import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import UnifiedOrb from "./components/common/UnifiedOrb.jsx";
 import { DISCLAIMER, PUBLIC_WRITES, actorName, setActorName, writeToken } from "./config.js";
+import { AUTHOR } from "./portfolio.js";
 import { useTheme } from "./context/ThemeContext.jsx";
 import { useApi } from "./lib/api.js";
 import { useIsMobile } from "./lib/useMediaQuery.js";
@@ -77,6 +78,18 @@ function Brand({ compact }) {
         AI operations platform - demo
       </span>
     </div>
+  );
+}
+
+function Byline({ color, linkColor }) {
+  // Who built it, and where the code is: the demo travels by forwarded link.
+  const link = { color: linkColor, fontWeight: 650, textDecoration: "underline", textUnderlineOffset: 2 };
+  return (
+    <span style={{ color }}>
+      Built by {AUTHOR.name} -{" "}
+      <a href={AUTHOR.repo} target="_blank" rel="noreferrer" style={link}>source on GitHub</a>
+      {AUTHOR.linkedin && <> - <a href={AUTHOR.linkedin} target="_blank" rel="noreferrer" style={link}>LinkedIn</a></>}
+    </span>
   );
 }
 
@@ -193,6 +206,7 @@ export default function App() {
         <main style={{ padding: "16px 14px 96px", minWidth: 0, overflowX: "hidden" }}>
           {routes}
           <p style={{ fontSize: 11, lineHeight: 1.45, color: t.textMuted, margin: "26px 0 0" }}>{DISCLAIMER}</p>
+          <p style={{ fontSize: 11.5, lineHeight: 1.45, margin: "8px 0 0" }}><Byline color={t.textMuted} linkColor={t.accent} /></p>
         </main>
         <UnifiedOrb />
       </div>
@@ -208,7 +222,10 @@ export default function App() {
         <div style={{ padding: "0 8px 16px" }}><Brand /></div>
         <NavList />
         <div style={{ flex: 1 }} />
-        <p style={{ fontSize: 10.5, lineHeight: 1.45, color: t.sidebarMuted, padding: "0 10px", margin: "12px 0 10px" }}>
+        <p style={{ fontSize: 11.5, lineHeight: 1.45, padding: "0 10px", margin: "12px 0 0" }}>
+          <Byline color="#FFFFFF" linkColor={t.sidebarMark} />
+        </p>
+        <p style={{ fontSize: 10.5, lineHeight: 1.45, color: t.sidebarMuted, padding: "0 10px", margin: "8px 0 10px" }}>
           {DISCLAIMER}
         </p>
         <div style={{ padding: "0 8px" }}><ThemeButton /></div>

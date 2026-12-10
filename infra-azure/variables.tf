@@ -51,7 +51,7 @@ variable "budget_alert_email" {
 }
 
 variable "business_hours" {
-  description = "Keep one replica warm on weekdays between these hours (Windows time zone name; E. Australia Standard Time is Brisbane). Outside them the app scales to zero, and each switch restarts it from the built data."
+  description = "Keep one replica warm on these days between these hours (Windows time zone name; E. Australia Standard Time is Brisbane). Outside them the app scales to zero, and each switch restarts it from the built data."
   type = object({
     enabled   = bool
     time_zone = string
@@ -62,9 +62,12 @@ variable "business_hours" {
   default = {
     enabled   = true
     time_zone = "E. Australia Standard Time"
-    start     = 8
-    end       = 18
-    days      = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    # Reviewers often open an application's link in the evening or at the
+    # weekend, so the demo is warm 07:00-22:00 every day (about A$6 a month
+    # at the idle rate) rather than office hours only.
+    start     = 7
+    end       = 22
+    days      = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
   }
 }
 

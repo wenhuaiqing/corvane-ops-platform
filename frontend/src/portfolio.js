@@ -9,6 +9,13 @@ export const DISCLAIMER =
   "Corvane Constructions is a fictional company. A portfolio demo built for job applications; " +
   "not affiliated with or endorsed by any employer. All data is synthetic.";
 
+// Who built it, so a forwarded link still leads back to the author and the code.
+export const AUTHOR = {
+  name: "Owen Wen",
+  repo: "https://github.com/wenhuaiqing/corvane-ops-platform",
+  linkedin: "",
+};
+
 // One line per page: the capability that page shows.
 export const SHOWS = {
   overview: "Production-shaped software built end to end with AI coding tools, on synthetic data",
@@ -38,7 +45,7 @@ export const ASKED = [
    "These systems are the kind I build and run in production for a construction group, written from scratch here on invented data: governed writes, an audit log that records refusals, per-feature migrations, recovery from a closed tab.",
    [["Bid Summary", "/bid-summary"], ["Overview", "/overview"]]],
   ["SQL, a modern front-end framework, cloud deployment, CI/CD and containers",
-   "React on the front, SQL throughout (DuckDB, views the agent reads, reconciliations), two containers on Azure Container Apps deployed by Terraform from GitHub Actions. The frontend is JavaScript (JSX), not TypeScript.",
+   "React on the front, SQL throughout (DuckDB, views the agent reads, reconciliations), two containers on Azure Container Apps deployed by Terraform from GitHub Actions. The React frontend is written in JavaScript, not TypeScript.",
    [["Profit and Loss", "/profit-and-loss"], ["Related Party Balance", "/related-party"]]],
   ["Reviewing code critically, whoever or whatever wrote it",
    "Integer money so the browser preview and the server agree to the cent, proved case by case; seeded defects that tests must find from the data, never from the generator's list; refusals instead of warnings when a rule says no.",

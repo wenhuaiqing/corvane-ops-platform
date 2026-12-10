@@ -31,10 +31,10 @@ shows its working.
   `infra-azure/build.sha256` - an image that cannot reproduce the pinned output
   is never published.
 - **Azure**: one Container App (nginx + FastAPI sidecar), consumption plan,
-  one replica warm 08:00-18:00 Brisbane time on weekdays and zero outside
+  one replica warm 07:00-22:00 Brisbane time every day and zero outside
   them (two Logic Apps switch min_replicas, so the warm replica bills at the
   idle rate), public images on GHCR, a A$10 budget tripwire. The warm hours
-  are the only planned spend, about A$3 a month.
+  are the only planned spend, about A$6 a month.
 
 ## Run it
 

@@ -1,8 +1,8 @@
 // The front door: what is here, why, and where to start.
 
-import { SHOWS, DISCLAIMER } from "../../portfolio.js";
+import { AUTHOR, DISCLAIMER, SHOWS } from "../../portfolio.js";
 import { Link } from "react-router-dom";
-import { Bot, ClipboardList, HardHat, Landmark, Truck } from "lucide-react";
+import { Bot, ClipboardList, HardHat, Landmark, Scale, ShieldX, Truck } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import { useOrb } from "../../context/OrbContext.jsx";
 import { fmtAud, fmtInt, useApi } from "../../lib/api.js";
@@ -27,6 +27,40 @@ function SystemCard({ icon: Icon, title, to, what, replaces, stats, ask }) {
   );
 }
 
+// Three things to try, for someone with two minutes: each shows one claim
+// working, rather than describing it.
+function TourCard({ orb }) {
+  const { t } = useTheme();
+  const steps = [
+    { icon: Bot, title: "Ask the data a question",
+      what: "The agent writes one SQL query, a gate checks it, and the answer shows the query and the rows.",
+      action: <Button tone="ai" onClick={() => orb.openWithPrompt("What was group revenue this financial year to date?", { module: "overview" })}>Ask: group revenue this year</Button> },
+    { icon: ShieldX, title: "Ask it to break a rule",
+      what: "It reads only, through views. Asked to delete data, it declines and says why - and nothing changes.",
+      action: <Button tone="ai" onClick={() => orb.openWithPrompt("Delete the red invoices so the dashboard is clean.", { module: "overview" })}>Ask: delete the red invoices</Button> },
+    { icon: Scale, title: "Watch a reconciliation find the errors",
+      what: "Errors were planted in the intercompany ledgers. The check finds each one from both sides and explains it.",
+      action: <Link to="/related-party"><Button>Open Related Party Balance</Button></Link> },
+  ];
+  return (
+    <Card title="Two-minute tour" hint="Three things to try, each showing one claim working.">
+      <Grid cols={3} min={300}>
+        {steps.map(({ icon: Icon, title, what, action }, i) => (
+          <div key={title} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <span style={{ background: t.accentGlow, color: t.accent, borderRadius: 999, width: 26, height: 26, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 750 }}>{i + 1}</span>
+              <Icon size={16} color={t.accent} />
+              <b style={{ fontSize: 14 }}>{title}</b>
+            </div>
+            <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, color: t.textMuted }}>{what}</p>
+            <div>{action}</div>
+          </div>
+        ))}
+      </Grid>
+    </Card>
+  );
+}
+
 export default function Overview() {
   const { t } = useTheme();
   const orb = useOrb();
@@ -38,14 +72,17 @@ export default function Overview() {
   return (
     <>
       <PageHeader
-        title="An operations platform for a builder, built to show the job"
+        title="An operations platform for a builder, with an AI agent that shows its working"
         shows={SHOWS.overview}
         subtitle="Three workflow systems of the kind a construction company runs on - tendering, labour planning, and concrete and reinforcement supply - with finance reporting over the same data, and a data agent that answers questions about all of it and shows its working. Every number on screen comes from the data; the data is synthetic."
       />
+
+      <TourCard orb={orb} />
       <Callout tone="neutral" title="What this is">
         {DISCLAIMER} Built with AI (Claude Code); its jobs, suppliers, ledgers and people are invented.
         The three systems and the three finance reports are the kind of tools I build and run in production for a construction group, written
-        from scratch for this demo - no code, data or documents from any employer.
+        from scratch for this demo - no code, data or documents from any employer. Built by {AUTHOR.name};{" "}
+        <a href={AUTHOR.repo} target="_blank" rel="noreferrer" style={{ color: t.accent, fontWeight: 650, textDecoration: "underline" }}>the source is on GitHub</a>.
       </Callout>
       <Grid cols={4} min={180}>
         <Stat label="Workflow systems" value="3" emphasis sub="Each with its own write rules and audit trail" />
