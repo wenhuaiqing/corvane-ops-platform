@@ -2,7 +2,7 @@
 // contract budget through delivery dockets to docket-level invoice
 // reconciliation. Two levels: the portfolio, then one job's workspace.
 
-import { BRIEFS } from "../../application.js";
+import { SHOWS } from "../../portfolio.js";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Bar, BarChart } from "recharts";
@@ -596,7 +596,7 @@ export default function MaterialSupply() {
     <>
       <PageHeader
         title="Material Supply Register"
-        brief={BRIEFS.materialSupply}
+        shows={SHOWS.materialSupply}
         subtitle="Concrete and reinforcement for each job, from the contract budget through delivery dockets to invoice reconciliation at docket level - replacing a spreadsheet per project. Supplier PDFs arrive by email, upload or the supplier's own API, are read by a parser per supplier with a model as the fallback, and nothing is recorded until a person confirms it."
       />
       {job

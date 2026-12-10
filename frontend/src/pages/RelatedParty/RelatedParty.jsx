@@ -1,7 +1,7 @@
 // Related Party Balance: what each entity says it is owed against what the
 // other says it owes, and - where they differ - which entries make the gap.
 
-import { BRIEFS } from "../../application.js";
+import { SHOWS } from "../../portfolio.js";
 import { useState } from "react";
 import { Line, LineChart } from "recharts";
 import { useTheme } from "../../context/ThemeContext.jsx";
@@ -60,7 +60,7 @@ export default function RelatedParty() {
     <>
       <PageHeader
         title="Related Party Balance"
-        brief={BRIEFS.relatedParty}
+        shows={SHOWS.relatedParty}
         subtitle={`At ${fmtDate(data.as_at)}. For every pair of group entities: what the one says it is owed, what the other says it owes, and the difference. A difference is explained from the entries on both ledgers - the month-end check a finance team otherwise does by hand in a spreadsheet.`}
         right={right}
       />

@@ -2,15 +2,8 @@
 
 > **Corvane Constructions is a fictional company.** Its name, logo, favicon and
 > colours were designed for this demo and belong to no real business. All data -
-> jobs, clients, suppliers, ledgers, people - is synthetic. Built to show my work
-> in job applications; not affiliated with or endorsed by any firm it is shown to.
-
-## Current application
-
-Shown to **Ontology** for the **Senior AI Engineer** role. Not affiliated with or
-endorsed by Ontology. Everything that changes per application - the firm's name
-in the disclaimer, the advertisement line each page answers, the First 90 days
-page - lives in one file, `frontend/src/application.js`.
+> jobs, clients, suppliers, ledgers, people - is synthetic. A portfolio demo built
+> for job applications; not affiliated with or endorsed by any employer.
 
 An operations platform for a builder: three workflow systems, finance reporting
 over the same data, and a data agent that answers questions about all of it and

@@ -32,8 +32,8 @@ function useContainerWidth() {
 // One place to decide what "a phone" means for layout.
 const PHONE = 480;
 
-export function PageHeader({ title, subtitle, right, brief }) {
-  // `brief` quotes the line of the job advertisement this page answers.
+export function PageHeader({ title, subtitle, right, shows }) {
+  // `shows` names, in one line, the capability this page demonstrates.
   const { t } = useTheme();
   const [ref, width] = useContainerWidth();
   const phone = width !== null && width < PHONE;
@@ -58,15 +58,13 @@ export function PageHeader({ title, subtitle, right, brief }) {
         }}>
           {title}
         </h1>
-        {brief && (
-          // The line of the advertisement this page answers. Quoted, so a
-          // reader with the ad open in the next tab sees the match at once.
+        {shows && (
           <p style={{
             margin: "6px 0 0", fontSize: 11.5, color: t.accent, fontWeight: 600,
             lineHeight: 1.45, maxWidth: 760,
           }}>
-            <span style={{ textTransform: "uppercase", letterSpacing: "0.06em", fontSize: 10.5, marginRight: 6 }}>From the brief</span>
-            <span style={{ color: t.textMuted, fontWeight: 500, fontStyle: "italic" }}>"{brief}"</span>
+            <span style={{ textTransform: "uppercase", letterSpacing: "0.06em", fontSize: 10.5, marginRight: 6 }}>Shows</span>
+            <span style={{ color: t.textMuted, fontWeight: 500 }}>{shows}</span>
           </p>
         )}
         {subtitle && (

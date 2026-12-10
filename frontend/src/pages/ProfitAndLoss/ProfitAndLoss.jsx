@@ -1,6 +1,6 @@
 // Profit and Loss: monthly, by entity or consolidated, straight from the ledger.
 
-import { BRIEFS } from "../../application.js";
+import { SHOWS } from "../../portfolio.js";
 import { useState } from "react";
 import { Bar, ComposedChart, Line } from "recharts";
 import { useTheme } from "../../context/ThemeContext.jsx";
@@ -92,7 +92,7 @@ export default function ProfitAndLoss() {
     <>
       <PageHeader
         title="Profit and Loss"
-        brief={BRIEFS.profitAndLoss}
+        shows={SHOWS.profitAndLoss}
         subtitle={`${entityName || ""}, ${data.fy_label}, months to ${fmtDate(data.as_at)}. Every figure is a sum of general ledger lines - nothing is typed in - and the consolidated view removes charges between group entities.`}
         right={right}
       />

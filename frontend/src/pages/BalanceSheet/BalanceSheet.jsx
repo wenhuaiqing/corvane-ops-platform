@@ -1,6 +1,6 @@
 // Balance Sheet: by entity or consolidated, at any month end, against the last year end.
 
-import { BRIEFS } from "../../application.js";
+import { SHOWS } from "../../portfolio.js";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext.jsx";
@@ -87,7 +87,7 @@ export default function BalanceSheet() {
     <>
       <PageHeader
         title="Balance Sheet"
-        brief={BRIEFS.balanceSheet}
+        shows={SHOWS.balanceSheet}
         subtitle={`At ${fmtDate(data.as_at)}${compare ? `, against the year end ${fmtDate(data.compare_as_at)}` : ""}. Retained earnings and current-year earnings are calculated from the ledger, so the statement balances by construction - and the check below says so rather than assuming it.`}
         right={right}
       />

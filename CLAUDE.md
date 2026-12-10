@@ -5,9 +5,9 @@ Portfolio demo: an operations platform for a builder - three workflow systems
 (Profit and Loss, Balance Sheet, Related Party Balance) over a synthetic
 ledger, and a data agent that answers questions about all of it with checked
 SQL and shows its working. **Corvane Constructions is a fictional company**; its
-name, logo and colours were designed for this demo. The one demo reused across
-job applications: per-application content lives only in
-`frontend/src/application.js`. **All data is synthetic.**
+name, logo and colours were designed for this demo. One portfolio demo shown
+with every job application; it names no employer or advertisement (portfolio
+copy lives in `frontend/src/portfolio.js`). **All data is synthetic.**
 
 The agent layer (planner -> agents -> summariser on LangGraph, streamed to the
 assistant panel over SSE, the SQL gate, the rate limiter, the OpenAI-protocol
@@ -72,14 +72,11 @@ Operator path: `TOKEN=<DEMO_WRITE_TOKEN> node evals/flow.mjs`.
 - Azure: one resource group, scale to zero, no registry, no vault, no database.
   Do not add a resource that costs money at rest.
 - Corvane Constructions is fictional, and the sidebar, the Overview, the First 90
-  days page and the README say so, together with the firm the demo is being shown
-  to and that it is not affiliated with or endorsed by them. That line must never
-  be removed or made less visible. Nothing claims to know how any real firm operates.
+  days page and the README say so, and that it is not affiliated with or endorsed
+  by any employer. That line must never be removed or made less visible. Nothing
+  names a particular employer or advertisement, or claims to know how one operates;
+  tailoring to a role goes in the resume and cover letter.
 - Brand (designed for the demo): ink #16212B chrome, hi-vis orange #F2711C brand
   accents (chrome only, never a status), steel blue #1D5C87 links and controls,
   violet #5847C9 reserved for AI output. Logo files: `frontend/public/corvane-*.svg`,
   favicons rendered from `corvane-mark.svg`.
-- Reusing it for a new application: edit `frontend/src/application.js` (firm, role,
-  one advertisement line per page, the ad-to-page table, the 90-day plan, the
-  questions) and the README's "Current application" section; nothing else names
-  the firm. Then push and redeploy.

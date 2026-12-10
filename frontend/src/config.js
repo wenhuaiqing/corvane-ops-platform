@@ -1,5 +1,5 @@
 // The disclaimer is per application; it lives with the rest of that content.
-export { DISCLAIMER } from "./application.js";
+export { DISCLAIMER } from "./portfolio.js";
 
 // Same origin in dev (Vite proxy) and in production (nginx sidecar).
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";

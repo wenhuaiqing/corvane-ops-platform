@@ -1,6 +1,6 @@
 // The front door: what is here, why, and where to start.
 
-import { BRIEFS, DISCLAIMER } from "../../application.js";
+import { SHOWS, DISCLAIMER } from "../../portfolio.js";
 import { Link } from "react-router-dom";
 import { Bot, ClipboardList, HardHat, Landmark, Truck } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext.jsx";
@@ -39,7 +39,7 @@ export default function Overview() {
     <>
       <PageHeader
         title="An operations platform for a builder, built to show the job"
-        brief={BRIEFS.overview}
+        shows={SHOWS.overview}
         subtitle="Three workflow systems of the kind a construction company runs on - tendering, labour planning, and concrete and reinforcement supply - with finance reporting over the same data, and a data agent that answers questions about all of it and shows its working. Every number on screen comes from the data; the data is synthetic."
       />
       <Callout tone="neutral" title="What this is">

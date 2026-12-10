@@ -1,7 +1,7 @@
 // The data agent, opened up: what it can see, the gate its SQL passes, the
 // questions it knows, and how it scores against a fixed set of questions.
 
-import { BRIEFS } from "../../application.js";
+import { SHOWS } from "../../portfolio.js";
 import { useState } from "react";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import { useOrb } from "../../context/OrbContext.jsx";
@@ -48,7 +48,7 @@ export default function DataAgent() {
     <>
       <PageHeader
         title="Data agent"
-        brief={BRIEFS.dataAgent}
+        shows={SHOWS.dataAgent}
         subtitle="Plain-English questions over the three workflow systems and the ledger. The model writes one SQL query; a gate checks it; it runs on a read-only connection with external access off; the answer carries the query, the views it read and the rows, so every figure can be checked. It proposes nothing and writes nothing."
       />
       <Grid cols={4} min={180}>

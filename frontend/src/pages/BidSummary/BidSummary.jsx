@@ -2,7 +2,7 @@
 // is an immutable, numbered revision. Sits on top of the estimating workbook:
 // import its summary tab, paste blocks into the grids, export back.
 
-import { BRIEFS } from "../../application.js";
+import { SHOWS } from "../../portfolio.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Bar, BarChart } from "recharts";
@@ -691,7 +691,7 @@ export default function BidSummary() {
     <>
       <PageHeader
         title="Bid Summary"
-        brief={BRIEFS.bidSummary}
+        shows={SHOWS.bidSummary}
         subtitle="The one-page commercial summary of a tender - cost build-up, margin, programme, competitors and benchmarks - with every price change locked as an immutable, numbered revision. It sits on top of the estimating workbook rather than replacing it: import, paste, export back."
       />
       <MountedTabs value={tab} onChange={setTab} right={<Button icon={RotateCcw} onClick={() => setReloadKey((k) => k + 1)}>Refresh</Button>} tabs={[

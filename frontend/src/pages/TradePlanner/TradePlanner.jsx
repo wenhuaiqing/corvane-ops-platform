@@ -2,7 +2,7 @@
 // what work, where, at what production rate, with what crew, giving what
 // hours, within what budget, finishing when - then a second person decides it.
 
-import { BRIEFS } from "../../application.js";
+import { SHOWS } from "../../portfolio.js";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle2, FilePlus2, GitBranch, History, Plus, RotateCcw, Save, Send, Trash2 } from "lucide-react";
@@ -575,7 +575,7 @@ export default function TradePlanner() {
     <>
       <PageHeader
         title="Trade Planner"
-        brief={BRIEFS.tradePlanner}
+        shows={SHOWS.tradePlanner}
         subtitle="A labour budget and feasibility check, ported from a spreadsheet model into a guided wizard: tasks draw production rates from one shared library, locations generate the cost codes, and a second person accepts or rejects with feedback. Working-day arithmetic per trade; no task dependencies."
       />
       <MountedTabs value={tab} onChange={setTab} right={<Button icon={RotateCcw} onClick={() => { reload(); setReloadKey((k) => k + 1); }}>Refresh</Button>} tabs={[
